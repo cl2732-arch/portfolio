@@ -1,4 +1,8 @@
-"""Run the final design, the iteration study, and draw every figure for the portfolio page."""
+"""Run the final design, the iteration study, and draw every figure for the portfolio page.
+
+Put truss.py, design.py and this file in one folder and run `python make_all.py`.
+Figures are written to a `figures/` folder next to this script, and the numbers to `results.json`.
+"""
 import json, os
 import numpy as np
 import matplotlib
@@ -9,7 +13,8 @@ from design import design, half_span_loads
 from truss import (solve_forces, ok, MATERIALS, CATALOG, geom, self_weight_loads,
                    member_capacity, stiffness_displacements, DEFL_LIMIT, FOS)
 
-OUT = "/home/claude/site/assets/images/truss-bridge"
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "figures")
 os.makedirs(OUT, exist_ok=True)
 
 # palette (dataviz reference instance)
@@ -112,7 +117,8 @@ out = dict(
     hcurve=dict(h=hs.tolist(), **{k: v for k, v in hcurve.items()}),
     half_fails=fails, upgrade=upgrade,
 )
-json.dump(out, open("/home/claude/work/results.json", "w"), indent=1, default=float)
+with open(os.path.join(HERE, "results.json"), "w") as fh:
+    json.dump(out, fh, indent=1, default=float)
 
 # ================================================================== FIGURES
 def draw_truss(ax, nodes, members, color="k", lw=2.0, labels=False, alpha=1):
